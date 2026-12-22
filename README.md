@@ -5,14 +5,14 @@ the supplied timetable screenshot.
 
 ## Check the timetable
 
-Open [index.html](index.html) locally, or visit the published GitHub Pages site
-after the Pages deployment workflow completes.
+Open [index.html](index.html) locally, or publish it as a static site on Render.
 
 The Monday–Saturday room assignments and merged shared-room/lab periods match
 the ESE+CPS rows in the screenshot. The Friday lab label follows the screenshot
 ("ES").
 
-## Publish
+## Publish on Render
 
-GitHub Pages is deployed automatically from the `main` branch by
-`.github/workflows/pages.yml`.
+Create a **Static Site** connected to this repository and the `main` branch.
+Leave the build command empty and set the publish directory to `.`; Render
+will serve `index.html` from the repository root.
