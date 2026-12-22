@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ESE and CPS branch weekly classroom timetable, Monday to Saturday.">
+  <title>CPS Weekly Timetable</title>
+  <style>
+    :root {
+      --ink: #17243b;
+      --muted: #64748b;
+      --line: #dbe3ef;
+      --blue: #2563eb;
+      --blue-soft: #eaf2ff;
+      --lab: #fff1e8;
+      --lab-ink: #b54708;
+      --bg: #f4f7fb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 28px 16px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+    }
+
+    .wrap { max-width: 1100px; margin: auto; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    h1 { margin: 0 0 6px; font-size: clamp(26px, 4vw, 38px); letter-spacing: -.8px; }
+    .sub { color: var(--muted); font-size: 14px; }
+    .tag {
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .panel {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 10px 30px #20304a0b;
+    }
+    .table-scroll { overflow-x: auto; }
+    table {
+      width: 100%;
+      min-width: 850px;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+    th, td {
+      padding: 15px 10px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      text-align: center;
+    }
+    th {
+      background: #f8faff;
+      color: #53627a;
+      font-size: 12px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    th:first-child, td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      padding-left: 20px;
+      background: #fff;
+      font-weight: 800;
+      text-align: left;
+    }
+    th:first-child { z-index: 2; background: #f8faff; }
+    tr:last-child td { border-bottom: 0; }
+    th:last-child, td:last-child { border-right: 0; }
+    .day { color: #1e3a8a; }
+    .room { font-weight: 700; }
+    .lab { background: var(--lab); color: var(--lab-ink); font-weight: 800; }
+    .shared { background: var(--blue-soft); color: #1d4ed8; font-weight: 800; }
+    .break { background: #f8fafc; color: #94a3b8; font-size: 12px; font-weight: 700; }
+    .foot {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding: 15px 20px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .key { display: inline-flex; align-items: center; gap: 7px; }
+    .swatch { width: 10px; height: 10px; border-radius: 3px; background: var(--lab); }
+    .swatch.blue { background: var(--blue-soft); }
+    .actions { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .btn:hover { background: #f8faff; }
+
+    @media (max-width: 600px) {
+      body { padding: 18px 10px; }
+      .top { align-items: start; }
+      .panel { border-radius: 13px; }
+      th, td { padding: 12px 9px; }
+    }
+
+    @media print {
+      body { padding: 0; background: #fff; }
+      .wrap { max-width: none; }
+      .panel { border: 1px solid #aaa; box-shadow: none; }
+      .actions { display: none; }
+      th, td { padding: 12px 7px; }
+      table { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div>
+        <h1>CPS Weekly Timetable</h1>
+        <div class="sub">ESE + CPS branch · Monday to Saturday</div>
+      </div>
+      <div class="actions">
+        <span class="tag">CPS</span>
+        <button class="btn" type="button" onclick="window.print()">Print timetable</button>
+      </div>
+    </header>
+    <section class="panel" aria-label="Weekly timetable">
+      <div class="table-scroll">
+        <table aria-label="CPS weekly timetable">
+          <thead>
+            <tr>
+              <th scope="col">Day</th>
+              <th scope="col">9:30–10:20</th>
+              <th scope="col">10:20–11:10</th>
+              <th scope="col">11:10–12:00</th>
+              <th scope="col">12:00–12:50</th>
+              <th scope="col">12:50–1:30</th>
+              <th scope="col">1:30–2:20</th>
+              <th scope="col">2:20–3:10</th>
+              <th scope="col">3:10–4:00</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="day">Monday</th>
+              <td class="room">101</td>
+              <td class="shared" colspan="3">107 / 110</td>
+              <td class="break">Lunch</td>
+              <td class="lab" colspan="3">Science Lab · 108 / 109</td>
+            </tr>
+            <tr>
+              <th scope="row" class="day">Tuesday</th>
+              <td class="room">104</td>
+              <td class="room">103</td>
+              <td class="room">105</td>
+              <td class="room">105</td>
+              <td class="break">Lunch</td>
+              <td class="room">102</td>
+              <td class="room">101</td>
+              <td class="room">101</td>
+            </tr>
+            <tr>
+              <th scope="row" class="day">Wednesday</th>
+              <td class="room">104</td>
+              <td class="room">103</td>
+              <td class="room">102</td>
+              <td class="room">102</td>
+              <td class="break">Lunch</td>
+              <td class="room">106</td>
+              <td class="room">105</td>
+              <td class="room">105</td>
+            </tr>
+            <tr>
+              <th scope="row" class="day">Thursday</th>
+              <td class="room">101</td>
+              <td class="room">106</td>
+              <td class="room">106</td>
+              <td class="room">103</td>
+              <td class="break">Lunch</td>
+              <td class="shared" colspan="3">107 / 110</td>
+            </tr>
+            <tr>
+              <th scope="row" class="day">Friday</th>
+              <td class="room">106</td>
+              <td class="lab" colspan="3">Science Lab · 108 / 109 (ES)</td>
+              <td class="break">Lunch</td>
+              <td class="room">103</td>
+              <td class="room">104</td>
+              <td class="room">104</td>
+            </tr>
+            <tr>
+              <th scope="row" class="day">Saturday</th>
+              <td class="room">102</td>
+              <td class="room">102</td>
+              <td class="room">101</td>
+              <td class="room">104</td>
+              <td class="break">Lunch</td>
+              <td class="room">105</td>
+              <td class="room">106</td>
+              <td class="room">103</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="foot">
+        <span class="key"><i class="swatch"></i>Lab session</span>
+        <span class="key"><i class="swatch blue"></i>Shared room / period</span>
+        <span>Lunch break: 12:50 PM – 1:30 PM</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
