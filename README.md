@@ -1,7 +1,7 @@
 # CPS Weekly Timetable
 
 A responsive, printable view of the ESE + CPS timetable, cross-checked against
-the supplied timetable screenshot.
+the supplied timetable screenshot, with a first-year C26 subject and room guide.
 
 ## Check the timetable
 
